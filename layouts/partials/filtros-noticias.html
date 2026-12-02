@@ -1,0 +1,7 @@
+<nav class="filtros" aria-label="Filtrar noticias por categoría">
+  <a href="{{ "noticias/" | relURL }}"{{ if eq .Section "noticias" }} aria-current="page"{{ end }}>Todas</a>
+  {{ $actual := .Title }}
+  {{ range site.Taxonomies.categories.ByCount }}
+  <a href="{{ .Page.RelPermalink }}"{{ if and (eq $.Kind "term") (eq .Page.Title $actual) }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+  {{ end }}
+</nav>

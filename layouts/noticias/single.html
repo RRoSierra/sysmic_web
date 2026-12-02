@@ -1,0 +1,32 @@
+{{ define "head-extra" }}<link rel="stylesheet" href="{{ "css/noticias.css" | relURL }}">{{ partial "katex.html" . }}{{ end }}
+{{ define "main" }}
+<article class="noticia">
+  <header class="noticia__portada">
+    <img src="{{ with .Params.featured_image }}{{ . | relURL }}{{ else }}{{ "assets/img/robot-ssl.jpg" | relURL }}{{ end }}" alt="">
+  </header>
+  <div class="container noticia__columna">
+    <p class="tarjeta-noticia__meta">
+      {{ with .Params.categories }}<span>{{ delimit . ", " }}</span> · {{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{ with .Params.author }} · {{ . }}{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    <div class="noticia__cuerpo">{{ .Content }}</div>
+    {{ with .Params.tags }}<ul class="etiquetas">{{ range . }}<li>#{{ . }}</li>{{ end }}</ul>{{ end }}
+  </div>
+
+  <aside class="container cta-auspicio tarjeta circuito-bg">
+    <h2>¿Quieres ser parte de lo que viene?</h2>
+    <p>Buscamos empresas y exalumnos que nos acompañen rumbo a RoboCup 2027.</p>
+    <a class="btn btn--primary" href="{{ "auspicia/" | relURL }}">Auspícianos</a>
+  </aside>
+
+  {{ with first 3 (site.RegularPages.Related .) }}
+  <section class="container section">
+    <h2>Más noticias</h2>
+    <div class="grilla-noticias">{{ range . }}{{ partial "tarjeta-noticia.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

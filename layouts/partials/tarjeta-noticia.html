@@ -1,0 +1,9 @@
+<article class="tarjeta-noticia tarjeta">
+  <a href="{{ .RelPermalink }}">
+    <img src="{{ with .Params.featured_image }}{{ . | relURL }}{{ else }}{{ "assets/img/robot-ssl.jpg" | relURL }}{{ end }}" alt="" loading="lazy">
+    <div class="tarjeta-noticia__texto">
+      <p class="tarjeta-noticia__meta">{{ with .Params.categories }}<span>{{ index . 0 }}</span> · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+      <h3>{{ .Title }}</h3>
+    </div>
+  </a>
+</article>

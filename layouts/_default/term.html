@@ -1,0 +1,11 @@
+{{ define "head-extra" }}<link rel="stylesheet" href="{{ "css/noticias.css" | relURL }}">{{ end }}
+{{ define "main" }}
+<section class="section container">
+  <p class="eyebrow">Noticias</p>
+  <h1 class="titulo-cromo">{{ .Title }}</h1>
+  {{ partial "filtros-noticias.html" . }}
+  <div class="grilla-noticias">
+    {{ range .Pages.ByDate.Reverse }}{{ partial "tarjeta-noticia.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}

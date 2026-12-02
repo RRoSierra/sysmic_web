@@ -27,5 +27,22 @@ expect index.html 'class="skip-link"'
 expect css/base.css '#86c3ef'
 reject css/base.css '#22d3ee'
 
+# Task 3: noticias
+N=noticias/robocup-2025-salvador-cuartos-de-final/index.html
+exists noticias/index.xml
+exists "$N"
+exists post/ejemplo-post/index.html
+expect "$N" '/sysmic_web/img/noticias/'
+reject "$N" 'src="/IMG'
+reject "$N" 'katex'
+expect "$N" 'auspicia/'
+expect noticias/index.html 'class="tarjeta-noticia'
+[ -z "$(find static -name '* *')" ] || { echo "Archivos con espacios en static/"; FAIL=1; }
+# Post con ecuaciones (borrador de prueba): KaTeX solo donde math: true
+OUT2=$(mktemp -d)
+hugo --quiet --buildDrafts --baseURL "https://example.org/sysmic_web/" -d "$OUT2" || FAIL=1
+grep -q 'katex.min.css' "$OUT2/noticias/prueba-math/index.html" 2>/dev/null || { echo "FALTA KaTeX en post con math: true"; FAIL=1; }
+rm -rf "$OUT2"
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL

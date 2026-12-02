@@ -44,3 +44,24 @@ weight = 5
 name = 'Contacto'
 pageRef = '/contacto'
 weight = 6
+
+[taxonomies]
+category = 'categories'
+tag = 'tags'
+
+[related]
+includeNewer = true
+threshold = 0
+toLower = true
+[[related.indices]]
+name = 'categories'
+weight = 100
+[[related.indices]]
+name = 'tags'
+weight = 80
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
