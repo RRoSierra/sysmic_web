@@ -59,26 +59,106 @@
   margin-top: 70vh;
 }
 
+/* Tarjeta estilo ficha técnica: sin caja, tipografía grande, cifras clave.
+   El trazo de cobre (.robot-traza) la conecta con su pieza. */
 .robot-paso__tarjeta {
-  max-width: 380px;
-  padding: var(--space-6);
-  background: rgba(14, 17, 22, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  max-width: 400px;
+  padding: var(--space-5) var(--space-6);
+  /* velo suave solo para legibilidad sobre el modelo */
+  background: linear-gradient(90deg, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, 0.78) 18%);
+  border-left: 1px solid var(--accent-soft);
   pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+/* Solo se atenúan las inactivas cuando el modelo ya cargó y hay paso activo */
+.robot-stage.loaded .robot-paso:not(.activo) .robot-paso__tarjeta {
+  opacity: 0.25;
+  transform: translateY(16px);
+}
+
+/* pad de soldadura donde nace el trazo */
+.robot-paso__tarjeta::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: calc(var(--space-5) + 0.45em);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: var(--bg);
+}
+
+.robot-paso__num {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .robot-paso__tarjeta h2 {
-  color: var(--accent);
-  font-size: var(--text-xl);
-  margin-bottom: var(--space-2);
+  font-size: var(--text-2xl);
+  margin: var(--space-3) 0 var(--space-5);
 }
 
-.robot-paso__tarjeta p {
+.robot-paso__cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-4);
+}
+
+.robot-paso__cifras dt {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.robot-paso__cifras dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.robot-paso__texto {
   color: var(--muted);
 }
 
+/* Trazo de cobre tarjeta → pieza */
+.robot-traza {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.robot-traza path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.robot-traza circle {
+  fill: var(--accent);
+  opacity: 0;
+}
+
 @media (max-width: 700px) {
+  .robot-traza {
+    display: none;
+  }
+
   .robot-paso {
     align-items: flex-end;
     padding-bottom: var(--space-7);
@@ -199,4 +279,13 @@ html:not(.js) .robot-stage .robot-paso:first-child,
   justify-content: center;
   gap: var(--space-3);
   margin-top: var(--space-5);
+}
+
+.robot--estatico .robot-paso .robot-paso__tarjeta {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.robot--estatico .robot-traza {
+  display: none;
 }

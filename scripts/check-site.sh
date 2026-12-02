@@ -70,6 +70,10 @@ expect $R 'robot-ssl.jpg'
 expect $R 'data-etiquetas='
 exists js/robot-viewer.js
 reject js/robot-viewer.js "MODEL_PATH = 'assets"
+expect $R 'class="robot-traza"'
+expect $R 'data-grupo="ruedas"'
+expect $R '360°'
+expect $R '02 / 06'
 
 # Task 6: inicio
 expect index.html 'Robótica autónoma desde la USM'

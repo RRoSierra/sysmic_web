@@ -5,25 +5,54 @@ intro:
   texto: "Robots autónomos de hasta 18 cm de diámetro que juegan fútbol en canchas de 9 × 6 m (División B). Una cámara cenital ve el partido, nuestro software decide y cada robot ejecuta a alta velocidad. Haz scroll para desarmarlo."
 
 # Un paso por tarjeta mientras el robot se desarma.
+# grupo: pieza del modelo a la que apunta el trazo (chasis, carroceria, electronica,
+#        bateria, dribbler, kicker, ruedas). Cifras: valores iniciales, el equipo debe confirmarlos.
 pasos:
   - id: chasis
     titulo: "Chasis"
-    texto: "Estructura central que integra toda la electrónica, la batería y los mecanismos de juego. Diseñado para ser ligero pero rígido, con espacio optimizado para componentes internos."
+    grupo: chasis
+    titular: "Todo cabe en 18 cm."
+    texto: "Estructura central que integra la electrónica, la batería y los mecanismos de juego. Ligera pero rígida, con cada milímetro aprovechado."
+    cifras:
+      - { valor: "18 cm", texto: "de diámetro" }
+      - { valor: "15 cm", texto: "de alto máximo" }
   - id: ruedas
     titulo: "Ruedas omnidireccionales"
-    texto: "Cuatro ruedas omnidireccionales permiten moverse en cualquier dirección sin girar el robot. Sus rodillos perimetrales dejan que cada rueda deslice de lado mientras las otras empujan."
+    grupo: ruedas
+    titular: "Se mueve en cualquier dirección."
+    texto: "Sus rodillos perimetrales dejan que cada rueda deslice de lado mientras las otras empujan, así el robot avanza sin tener que girar."
+    cifras:
+      - { valor: "4", texto: "ruedas omni" }
+      - { valor: "360°", texto: "sin girar" }
   - id: dribbler
     titulo: "Dribbler"
-    texto: "Rodillo activo que mantiene el balón controlado frente al robot. Motor de corriente continua con velocidad ajustable para conducir, girar y recibir pases."
+    grupo: dribbler
+    titular: "El balón no se escapa."
+    texto: "Un rodillo activo gira hacia atrás y mantiene el balón pegado al robot para conducir, girar y recibir pases."
+    cifras:
+      - { valor: "1", texto: "motor DC dedicado" }
   - id: kicker
-    titulo: "Kicker / Solenoide"
-    texto: "Disparador electromagnético que expulsa el balón a alta velocidad. Solenoide con resorte de retorno, capaz de tiros de precisión y pases potentes."
+    titulo: "Kicker"
+    grupo: kicker
+    titular: "Pases potentes. Tiros precisos."
+    texto: "Un solenoide electromagnético golpea el balón en milisegundos y un resorte lo devuelve a su posición."
+    cifras:
+      - { valor: "6,5 m/s", texto: "velocidad máxima del balón" }
   - id: electronica
     titulo: "Electrónica"
-    texto: "PCB propia con microcontrolador, drivers de motor, receptor de radio y sensores. Una batería LiPo alimenta todo el sistema durante el partido."
+    grupo: electronica
+    titular: "Diseñada por nosotros."
+    texto: "PCB propia con microcontrolador, drivers de motor, radio y sensores. Una batería LiPo alimenta todo durante el partido."
+    cifras:
+      - { valor: "PCB", texto: "diseño propio" }
+      - { valor: "LiPo", texto: "batería recargable" }
   - id: vision
     titulo: "Patrón de visión"
+    grupo: carroceria
+    titular: "La cámara lo reconoce desde arriba."
     texto: "Cada robot lleva un patrón de colores único que la cámara cenital identifica para calcular su posición y orientación en tiempo real."
+    cifras:
+      - { valor: "60+", texto: "cuadros por segundo" }
 
 # Nombre que aparece al pasar el cursor sobre cada grupo de piezas (claves = grupos del visor).
 etiquetas:

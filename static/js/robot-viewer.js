@@ -164,6 +164,15 @@ export async function initRobotViewer(canvas, opts = {}) {
   // Offsets in EXPLODE_GROUPS were authored for a robot of radius ≈1.5; rescaled at runtime.
   let modelRadius = 1.5;
 
+  // Zoom dinámico: cerca con el robot armado, lejos al desarmarse
+  const ZOOM_NEAR = 1.45;
+  const ZOOM_FAR = 3.2;
+  const baseCenter = new THREE.Vector3();
+  let baseDist = 0;
+  let explodeT = 0; // 0 = armado, 1 = desarmado
+  let pasoActivo = null;
+  const groupMeshes = {}; // groupName → meshes
+
   // Frame the camera around whatever the robot's real size is
   // (URDF units are meters: the SSL bot is ~0.18 units).
   function fitCameraToRobot(root) {
@@ -172,11 +181,10 @@ export async function initRobotViewer(canvas, opts = {}) {
     const sphere = bbox.getBoundingSphere(new THREE.Sphere());
     modelRadius = Math.max(sphere.radius, 0.001);
     controls.target.copy(sphere.center);
-    // En modo explode la carrocería sube ~2 radios: encuadrar más arriba
-    if (mode === 'explode') controls.target.y += sphere.radius * 0.9;
     const fovRad = THREE.MathUtils.degToRad(camera.fov / 2);
-    // En modo explode las piezas se alejan ~2 radios: dejar aire
-    const dist = (sphere.radius / Math.tan(fovRad)) * (mode === 'explode' ? 3.2 : 1.35);
+    baseCenter.copy(sphere.center);
+    baseDist = sphere.radius / Math.tan(fovRad);
+    const dist = baseDist * (mode === 'explode' ? ZOOM_NEAR : 1.35);
     camera.position.set(
       sphere.center.x + dist * 0.55,
       sphere.center.y + dist * 0.45,
@@ -193,6 +201,7 @@ export async function initRobotViewer(canvas, opts = {}) {
     meshes.forEach((mesh) => {
       const g = groupOf(mesh);
       meshGroupMap.set(mesh.uuid, g);
+      (groupMeshes[g] = groupMeshes[g] || []).push(mesh);
       originalPositions.set(mesh.uuid, mesh.position.clone());
       restyle(mesh, g);
     });
@@ -241,14 +250,103 @@ export async function initRobotViewer(canvas, opts = {}) {
     function onScroll() {
       const rect = stage.getBoundingClientRect();
       const span = stage.offsetHeight - window.innerHeight;
-      const p = Math.max(0, Math.min(1, -rect.top / span));
+      const p = Math.max(0, Math.min(1, -rect.top / Math.max(1, span)));
       // El explode ocurre en el primer 60 % del recorrido; el resto deja leer las tarjetas
-      if (timeline) timeline.seek(Math.min(1, p / 0.6) * timeline.duration);
+      explodeT = Math.min(1, p / 0.6);
+      if (timeline) timeline.seek(explodeT * timeline.duration);
+      marcarPasoActivo();
       pivot.rotation.y = -0.5 + p * 1.2;
       if (barra) barra.style.transform = `scaleX(${p})`;
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  // Paso activo = tarjeta más cercana al centro de la pantalla
+  const pasos = stage ? [...stage.querySelectorAll('.robot-paso')] : [];
+  function marcarPasoActivo() {
+    let mejor = null;
+    let mejorD = Infinity;
+    pasos.forEach((paso) => {
+      const r = paso.querySelector('.robot-paso__tarjeta').getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+      if (d < mejorD) { mejorD = d; mejor = paso; }
+    });
+    // Solo activa si la tarjeta está razonablemente centrada
+    if (mejorD > window.innerHeight * 0.45) mejor = null;
+    if (mejor !== pasoActivo) {
+      pasoActivo && pasoActivo.classList.remove('activo');
+      mejor && mejor.classList.add('activo');
+      pasoActivo = mejor;
+    }
+  }
+
+  function aplicarZoom() {
+    if (!baseDist) return;
+    const e = explodeT * explodeT * (3 - 2 * explodeT); // smoothstep
+    const dist = baseDist * (ZOOM_NEAR + (ZOOM_FAR - ZOOM_NEAR) * e);
+    // La carrocería sube al desarmarse: subir también el encuadre
+    const target = baseCenter.clone();
+    target.y += modelRadius * 0.9 * e;
+    // Conserva la dirección si el usuario giró el modelo
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    controls.target.copy(target);
+    camera.position.copy(target).addScaledVector(dir, dist);
+  }
+
+  // Trazo de cobre: del pad de la tarjeta activa a la pieza que describe
+  const traza = stage && stage.querySelector('.robot-traza');
+  const trazaPath = traza && traza.querySelector('path');
+  const trazaPad = traza && traza.querySelector('circle');
+  const sticky = stage && stage.querySelector('.robot-sticky');
+  const box = new THREE.Box3();
+  const tmp = new THREE.Box3();
+  function dibujarTraza() {
+    if (!trazaPath) return;
+    const meshesGrupo = pasoActivo && groupMeshes[pasoActivo.dataset.grupo];
+    if (!meshesGrupo || window.innerWidth <= 700) {
+      trazaPath.style.strokeDashoffset = 1;
+      trazaPad.style.opacity = 0;
+      return;
+    }
+    const sr = sticky.getBoundingClientRect();
+    const cr = pasoActivo.querySelector('.robot-paso__tarjeta').getBoundingClientRect();
+    const ax = cr.left - sr.left;
+    const ay = cr.top - sr.top + 35; // altura del pad ::before
+    const toScreen = (v3) => {
+      const v = v3.project(camera);
+      return [(v.x + 1) / 2 * sr.width, (1 - v.y) / 2 * sr.height];
+    };
+    let px;
+    let py;
+    if (EXPLODE_GROUPS[pasoActivo.dataset.grupo].radial) {
+      // Ruedas: 4 piezas en las esquinas; apuntar a la más cercana a la tarjeta
+      let mejor = Infinity;
+      meshesGrupo.forEach((m) => {
+        const [x, y] = toScreen(tmp.setFromObject(m).getCenter(new THREE.Vector3()));
+        const d = Math.hypot(x - ax, y - ay);
+        if (d < mejor) { mejor = d; px = x; py = y; }
+      });
+    } else {
+      box.makeEmpty();
+      meshesGrupo.forEach((m) => box.union(tmp.setFromObject(m)));
+      [px, py] = toScreen(box.getCenter(new THREE.Vector3()));
+    }
+    // Ruta tipo PCB: horizontal, diagonal a 45°, horizontal
+    const x1 = ax - 30;
+    const dy = py - ay;
+    const x2 = x1 - Math.abs(dy);
+    const d = x2 > px
+      ? `M${ax},${ay} H${x1} L${x2},${py} H${px}`
+      : `M${ax},${ay} H${x1} L${px},${py}`;
+    trazaPath.setAttribute('d', d);
+    // Se dibuja a medida que la tarjeta llega al centro
+    const centro = Math.abs(cr.top + cr.height / 2 - window.innerHeight / 2);
+    const t = Math.max(0, Math.min(1, 1 - centro / (window.innerHeight * 0.3)));
+    trazaPath.style.strokeDashoffset = 1 - t;
+    trazaPad.setAttribute('cx', px);
+    trazaPad.setAttribute('cy', py);
+    trazaPad.style.opacity = t > 0.9 ? 1 : 0;
   }
 
   // Wheel spin animation (separate from explode)
@@ -297,9 +395,13 @@ export async function initRobotViewer(canvas, opts = {}) {
     const h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // En escritorio las tarjetas van a la derecha: correr el robot a la izquierda
+    if (mode === 'explode' && w > 900) camera.setViewOffset(w, h, w * 0.16, 0, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', onResize);
+  onResize();
 
   // Solo renderizar mientras el canvas está en pantalla
   let visible = true;
@@ -307,8 +409,10 @@ export async function initRobotViewer(canvas, opts = {}) {
   (function animate() {
     requestAnimationFrame(animate);
     if (!visible) return;
+    if (mode === 'explode') aplicarZoom();
     controls.update();
     renderer.render(scene, camera);
+    if (mode === 'explode') dibujarTraza();
   })();
 
   // urdf-loader resolves before the STL meshes are attached, so the bounding box

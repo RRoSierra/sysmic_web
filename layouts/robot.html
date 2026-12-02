@@ -11,15 +11,23 @@
 <div class="robot-stage" aria-label="Robot SSL desarmándose al hacer scroll">
   <div class="robot-sticky">
     {{ partial "robot-canvas.html" (dict "modo" "explode") }}
+    <svg class="robot-traza" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
     <div class="robot-etiqueta" role="status" hidden></div>
     <div class="robot-progreso" aria-hidden="true"><span class="robot-progreso__barra"></span></div>
   </div>
   <ol class="robot-pasos">
-    {{ range $r.pasos }}
-    <li class="robot-paso" id="{{ .id }}">
-      <div class="robot-paso__tarjeta tarjeta">
-        <h2>{{ .titulo }}</h2>
-        <p>{{ .texto }}</p>
+    {{ $total := len $r.pasos }}
+    {{ range $i, $p := $r.pasos }}
+    <li class="robot-paso" id="{{ .id }}" data-grupo="{{ .grupo }}">
+      <div class="robot-paso__tarjeta">
+        <p class="robot-paso__num">{{ printf "%02d" (add $i 1) }} / {{ printf "%02d" $total }} · {{ .titulo }}</p>
+        <h2 class="titulo-cromo">{{ .titular }}</h2>
+        {{ with .cifras }}
+        <dl class="robot-paso__cifras">
+          {{ range . }}<div><dt>{{ .valor }}</dt><dd>{{ .texto }}</dd></div>{{ end }}
+        </dl>
+        {{ end }}
+        <p class="robot-paso__texto">{{ .texto }}</p>
       </div>
     </li>
     {{ end }}
