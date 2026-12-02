@@ -1,0 +1,29 @@
+{{- $d := site.Data.auspicio -}}
+{{- $compacto := .compacto -}}
+<section class="colaboradores{{ if $compacto }} colaboradores--compacto{{ end }}" aria-labelledby="colaboradores-titulo{{ if $compacto }}-c{{ end }}">
+  {{ if not $compacto }}
+  <h2 id="colaboradores-titulo" class="titulo-cromo">Nuestros aliados</h2>
+  {{ range $d.niveles }}
+    {{ $nivel := .id }}
+    <h3 class="colaboradores__nivel">{{ .nombre }}</h3>
+    <ul class="sponsors-grid">
+      {{ range where $d.auspiciadores "nivel" $nivel }}
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="{{ .logo | relURL }}" alt="{{ .nombre }}" loading="lazy"></a></li>
+      {{ else }}
+      <li class="sponsors-grid__vacio"><a href="mailto:{{ site.Params.email }}?subject={{ printf "Auspicio Sysmic Robotics — %s" .nombre | urlquery }}">Tu marca aquí</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+  {{ else }}
+    {{ with $d.auspiciadores }}
+    <h2 id="colaboradores-titulo-c" class="eyebrow">Auspiciadores</h2>
+    <ul class="sponsors-grid">{{ range . }}<li><img src="{{ .logo | relURL }}" alt="{{ .nombre }}" loading="lazy"></li>{{ end }}</ul>
+    {{ end }}
+  {{ end }}
+  <h3 class="colaboradores__nivel"{{ if and $compacto (not $d.auspiciadores) }} id="colaboradores-titulo-c"{{ end }}>Instituciones colaboradoras</h3>
+  <ul class="sponsors-grid">
+    {{ range $d.instituciones }}
+    <li><img src="{{ .logo | relURL }}" alt="{{ .nombre }}" loading="lazy"></li>
+    {{ end }}
+  </ul>
+</section>

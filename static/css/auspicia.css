@@ -1,0 +1,201 @@
+/* auspicia.css — página de auspicio */
+
+.lead {
+  color: var(--muted);
+  font-size: var(--text-md);
+  max-width: 60ch;
+  margin-top: var(--space-4);
+}
+
+.aus-hero {
+  padding-block: var(--space-9);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.aus-hero h1 {
+  font-size: var(--text-display);
+  max-width: 16ch;
+  margin-top: var(--space-3);
+}
+
+.aus-cuenta {
+  margin-top: var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.aus-cuenta strong {
+  color: var(--accent);
+}
+
+.aus-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.section h2 {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-2);
+}
+
+.aus-logros,
+.aus-fases,
+.aus-niveles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-6);
+}
+
+.aus-logros li,
+.aus-fases article,
+.aus-niveles article {
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.aus-logros__anio,
+.aus-fases__estado {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.aus-fases__estado {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.aus-logros p,
+.aus-fases p,
+.aus-niveles li {
+  color: var(--muted);
+}
+
+.aus-respaldo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-5);
+}
+
+.aus-respaldo a {
+  color: var(--accent);
+}
+
+/* Línea de tiempo horizontal en desktop, vertical en móvil */
+.aus-hitos {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+  border-left: 2px solid var(--accent-soft);
+  padding-left: var(--space-5);
+}
+
+.aus-hitos li {
+  display: grid;
+  gap: var(--space-1);
+  position: relative;
+}
+
+.aus-hitos li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-5) - 7px);
+  top: 0.35em;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.aus-hitos strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.aus-hitos span {
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .aus-hitos {
+    grid-template-columns: repeat(3, 1fr);
+    border-left: 0;
+    border-top: 2px solid var(--accent-soft);
+    padding-left: 0;
+    padding-top: var(--space-5);
+  }
+
+  .aus-hitos li::before {
+    left: 0;
+    top: calc(-1 * var(--space-5) - 7px);
+  }
+}
+
+.aus-niveles ul {
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.aus-niveles .btn {
+  justify-self: start;
+  align-self: end;
+}
+
+.aus-donaciones {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+}
+
+.aus-donaciones p {
+  color: var(--muted);
+  margin-top: var(--space-2);
+}
+
+/* Colaboradores (también usado en inicio) */
+.colaboradores__nivel {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.sponsors-grid__vacio a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+}
+
+.sponsors-grid__vacio {
+  border-style: dashed !important;
+}
+
+.sponsors-grid__vacio:hover a {
+  color: var(--accent);
+}
+
+.sponsors-grid img {
+  background: #fff;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.aus-cierre {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}

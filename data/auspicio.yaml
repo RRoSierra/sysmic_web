@@ -1,0 +1,88 @@
+# Contenido de /auspicia/ y de la sección de colaboradores del inicio.
+# Sin montos: la conversación de cifras es siempre por privado.
+
+competencia:
+  nombre: "RoboCup 2027"
+  lugar: "Alemania"
+  inicio: "2027-06-17"
+
+logros:
+  - anio: 2023
+    evento: "RoboCup · Burdeos, Francia"
+    detalle: "Único equipo latinoamericano e hispanohablante en clasificar y competir en Small Size League."
+  - anio: 2025
+    evento: "RoboCup · Salvador de Bahía, Brasil"
+    detalle: "Clasificación consecutiva y avance histórico hasta cuartos de final en Small Size League."
+  - anio: 2026
+    evento: "LARC · Bogotá, Colombia"
+    detalle: "3.er lugar en Very Small Size Soccer en la Latin American Robotics Competition."
+  - anio: "Difusión"
+    evento: "Más de 100.000 espectadores"
+    detalle: "En sede mundialista, cobertura en televisión nacional (Canal 13), ferias tecnológicas y congresos IEEE."
+
+hitos:
+  - fecha: "2027-01-26"
+    titulo: "26 ene 2027"
+    texto: "Entrega oficial de materiales: TDP y video de desempeño autónomo."
+  - fecha: "2027-04-06"
+    titulo: "6 abr 2027"
+    texto: "Publicación de resultados finales de clasificación."
+  - fecha: "2027-06-17"
+    titulo: "17–20 jun 2027"
+    texto: "Competencia oficial RoboCup 2027 y Simposio (21 de junio)."
+
+fases:
+  - nombre: "Fase 1 · Construcción y hardware SSL"
+    estado: "En curso"
+    uso: "Motores brushless, electrónica personalizada (PCBs), baterías LiPo, mecanizado CNC y repuestos críticos para clasificar."
+  - nombre: "Fase 2 · Despliegue a Alemania"
+    estado: "Etapa posterior"
+    uso: "Pasajes aéreos de la delegación, transporte especializado del equipamiento robótico, inscripción y estadía en RoboCup 2027."
+
+niveles:
+  - id: estrategico
+    nombre: "Aliado Estratégico"
+    beneficios:
+      - "Logotipo destacado en el chasis de los robots, indumentaria oficial y pendones en eventos."
+      - "Charla técnica o actividad de employer branding en la USM."
+      - "Visita corporativa con contenido audiovisual."
+      - "Certificado tributario USM y menciones principales en prensa y redes."
+  - id: colaborador
+    nombre: "Auspiciador Colaborador"
+    beneficios:
+      - "Logotipo en indumentaria del equipo."
+      - "Material gráfico en stands (RNR IEEE, Feria de Iniciativas USM) y en web y redes."
+      - "Certificado tributario USM."
+      - "Distribución de folletería corporativa en ferias estudiantiles STEM."
+  - id: exalumno
+    nombre: "Impulso Exalumno"
+    beneficios:
+      - "Reconocimiento en la sección de aliados de esta web."
+      - "Reportes de avance técnico rumbo a la competencia internacional 2027."
+      - "Mención en redes institucionales."
+
+# { nombre, nivel: <id de nivel>, logo: "assets/img/...", url }
+auspiciadores: []
+
+instituciones:
+  - nombre: "Caleuche"
+    logo: "assets/img/colaborador-caleuche.png"
+  - nombre: "DI"
+    logo: "assets/img/colaborador-logo-di.png"
+  - nombre: "IRE"
+    logo: "assets/img/colaborador-logo-ire.png"
+  - nombre: "Electrónica USM"
+    logo: "assets/img/colaborador-logo-usm-electronica.jpg"
+  - nombre: "UTFSM"
+    logo: "assets/img/colaborador-utfsm.jpg"
+
+respaldo:
+  - texto: "Demostración en televisión (Canal 13)"
+    url: "https://youtu.be/KlXGUNyKkXU"
+  - texto: "Noticia USM: paso por RoboCup Francia"
+    url: "https://usm.cl/noticias/sysmic-robotics-y-su-paso-por-robocup-en-francia/"
+  - texto: "Noticia USM: demostración en Canal 13"
+    url: "https://rree.usm.cl/noticias/iniciativa-estudiantil-sysmic-robotics-realiza-demostracion-en-canal-13/"
+
+# Relativo a static/. Si el archivo no existe, el botón de descarga no se muestra.
+dossier: "dossier-sysmic.pdf"

@@ -44,5 +44,19 @@ hugo --quiet --buildDrafts --baseURL "https://example.org/sysmic_web/" -d "$OUT2
 grep -q 'katex.min.css' "$OUT2/noticias/prueba-math/index.html" 2>/dev/null || { echo "FALTA KaTeX en post con math: true"; FAIL=1; }
 rm -rf "$OUT2"
 
+# Task 4: auspicio
+A=auspicia/index.html
+expect $A 'Aliado Estratégico'
+expect $A 'Impulso Exalumno'
+expect $A 'Tu marca aquí'
+expect $A 'Instituciones colaboradoras'
+expect $A 'Ley de Donaciones'
+expect $A 'mailto:sysmic.robotics@usm.cl?subject='
+expect $A 'data-countdown'
+reject $A 'CLP'
+reject $A '\$[0-9]'
+reject $A 'dossier-sysmic.pdf'
+expect index.html 'Instituciones colaboradoras'
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL

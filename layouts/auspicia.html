@@ -1,0 +1,92 @@
+{{ define "head-extra" }}<link rel="stylesheet" href="{{ "css/auspicia.css" | relURL }}">{{ end }}
+{{ define "main" }}
+{{ $d := site.Data.auspicio }}
+{{ $asunto := "Quiero auspiciar a Sysmic Robotics" | urlquery }}
+
+<section class="aus-hero circuito-bg">
+  <div class="container">
+    <p class="eyebrow">Rumbo a {{ $d.competencia.nombre }} · {{ $d.competencia.lugar }}</p>
+    <h1 class="titulo-cromo">Llevemos a Chile a la élite de la robótica mundial.</h1>
+    <p class="lead">Somos una iniciativa estudiantil de la USM con más de 10 años de trayectoria en robótica autónoma e inteligencia artificial. Tu apoyo construye los robots que nos representan.</p>
+    <p class="aus-cuenta" data-countdown data-fecha="{{ $d.competencia.inicio }}">
+      Competencia: <strong>{{ (time $d.competencia.inicio) | time.Format ":date_long" }}</strong>
+    </p>
+    <div class="aus-ctas">
+      <a class="btn btn--primary" href="mailto:{{ site.Params.email }}?subject={{ $asunto }}">Escríbenos</a>
+      {{ if fileExists (printf "static/%s" $d.dossier) }}
+      <a class="btn" href="{{ $d.dossier | relURL }}" download>Descargar dossier (PDF)</a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">Trayectoria</p>
+  <h2 class="titulo-cromo">Lo que ya logramos</h2>
+  <ol class="aus-logros">
+    {{ range $d.logros }}
+    <li class="tarjeta aparece">
+      <span class="aus-logros__anio">{{ .anio }}</span>
+      <h3>{{ .evento }}</h3>
+      <p>{{ .detalle }}</p>
+    </li>
+    {{ end }}
+  </ol>
+  <ul class="aus-respaldo">
+    {{ range $d.respaldo }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .texto }} ↗</a></li>{{ end }}
+  </ul>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">El desafío</p>
+  <h2 class="titulo-cromo">Camino a {{ $d.competencia.nombre }}</h2>
+  <ol class="aus-hitos">
+    {{ range $d.hitos }}
+    <li class="aparece"><strong>{{ .titulo }}</strong><span>{{ .texto }}</span></li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">Destino de los aportes</p>
+  <h2 class="titulo-cromo">En qué se usa tu apoyo</h2>
+  <div class="aus-fases">
+    {{ range $d.fases }}
+    <article class="tarjeta aparece">
+      <p class="aus-fases__estado">{{ .estado }}</p>
+      <h3>{{ .nombre }}</h3>
+      <p>{{ .uso }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">Modalidades de alianza</p>
+  <h2 class="titulo-cromo">Elige cómo acompañarnos</h2>
+  <div class="aus-niveles">
+    {{ range $d.niveles }}
+    <article class="tarjeta aparece">
+      <h3>{{ .nombre }}</h3>
+      <ul>{{ range .beneficios }}<li>{{ . }}</li>{{ end }}</ul>
+      <a class="btn" href="mailto:{{ site.Params.email }}?subject={{ printf "Auspicio Sysmic Robotics — %s" .nombre | urlquery }}">Conversemos</a>
+    </article>
+    {{ end }}
+  </div>
+  <div class="aus-donaciones tarjeta circuito-bg">
+    <h3>Ley de Donaciones</h3>
+    <p>Puedes canalizar tu aporte formalmente a través de la USM mediante la Ley de Donaciones, con certificado de rebaja tributaria emitido por la universidad.</p>
+  </div>
+</section>
+
+<div class="section container">
+  {{ partial "colaboradores.html" (dict "compacto" false) }}
+</div>
+
+<section class="section container aus-cierre">
+  <h2 class="titulo-cromo">Conversemos.</h2>
+  <p class="lead">Te enviamos nuestro dossier con el detalle técnico y coordinamos una reunión breve.</p>
+  <a class="btn btn--primary" href="mailto:{{ site.Params.email }}?subject={{ $asunto }}">{{ site.Params.email }}</a>
+</section>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/countdown.js" | relURL }}" defer></script>{{ end }}
