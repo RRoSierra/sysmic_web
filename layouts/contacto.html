@@ -1,0 +1,33 @@
+{{ define "head-extra" }}<link rel="stylesheet" href="{{ "css/paginas.css" | relURL }}">{{ end }}
+{{ define "main" }}
+<section class="pag-hero container">
+  <p class="eyebrow">Contacto</p>
+  <h1 class="titulo-cromo">Hablemos.</h1>
+  <p class="lead">Respondemos en <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+</section>
+
+<section class="section container">
+  <div class="pag-grilla pag-contacto">
+    <article class="tarjeta">
+      <h2>Quiero auspiciar</h2>
+      <p>Te enviamos nuestro dossier y coordinamos una reunión breve.</p>
+      <a class="btn btn--primary" href="mailto:{{ site.Params.email }}?subject={{ "Auspicio Sysmic Robotics" | urlquery }}">Escribir</a>
+    </article>
+    <article class="tarjeta">
+      <h2>Quiero unirme</h2>
+      <p>Cuéntanos qué estudias y qué te gustaría construir.</p>
+      <a class="btn btn--primary" href="mailto:{{ site.Params.email }}?subject={{ "Quiero unirme a Sysmic Robotics" | urlquery }}">Escribir</a>
+    </article>
+    <article class="tarjeta">
+      <h2>Síguenos</h2>
+      <ul class="pag-redes">
+        {{ range site.Params.social }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }} ↗</a></li>{{ end }}
+      </ul>
+    </article>
+    <article class="tarjeta">
+      <h2>Dónde estamos</h2>
+      <p>Universidad Técnica Federico Santa María<br>Av. España 1680, Valparaíso, Chile</p>
+    </article>
+  </div>
+</section>
+{{ end }}

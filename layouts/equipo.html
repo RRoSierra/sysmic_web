@@ -1,0 +1,57 @@
+{{ define "head-extra" }}<link rel="stylesheet" href="{{ "css/paginas.css" | relURL }}">{{ end }}
+{{ define "main" }}
+{{ $d := site.Data.equipo }}
+<section class="pag-hero container">
+  <p class="eyebrow">Quiénes somos</p>
+  <h1 class="titulo-cromo">Estudiantes construyendo robots de nivel mundial.</h1>
+  <p class="lead">Sysmic Robotics es una iniciativa estudiantil multidisciplinaria de la Universidad Técnica Federico Santa María con más de 10 años de trayectoria. Integramos electrónica de potencia y control, diseño mecánico de precisión, visión computacional y algoritmos multiagente en tiempo real para competir en la élite mundial de la robótica.</p>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">Áreas</p>
+  <h2 class="titulo-cromo">Cómo nos organizamos</h2>
+  <ul class="pag-grilla">
+    {{ range $d.areas }}
+    <li class="tarjeta aparece"><h3>{{ .nombre }}</h3><p>{{ .texto }}</p></li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">Categorías</p>
+  <h2 class="titulo-cromo">Dónde competimos</h2>
+  <div class="pag-categorias">
+    {{ range $d.categorias }}
+    <article class="tarjeta aparece">
+      <img src="{{ .imagen | relURL }}" alt="" loading="lazy">
+      <div><h3>{{ .nombre }}</h3><p>{{ .texto }}</p></div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section container" id="investigacion">
+  <p class="eyebrow">Investigación</p>
+  <h2 class="titulo-cromo">Team Description Papers</h2>
+  <ul class="pag-papers">
+    {{ range $d.papers }}
+    <li>
+      <a href="{{ .archivo | relURL }}" download>
+        <span class="pag-papers__anio">{{ with .anio }}{{ . }}{{ else }}—{{ end }}</span>
+        <span>{{ .titulo }}</span>
+        <span class="pag-papers__pdf">PDF ↓</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="section container" id="unete">
+  <div class="tarjeta circuito-bg pag-unete">
+    <p class="eyebrow">Únete</p>
+    <h2 class="titulo-cromo">¿Quieres construir el próximo robot?</h2>
+    <p class="lead">No necesitas experiencia previa: aprendes en el equipo. Buscamos estudiantes de electrónica, mecánica, informática y cualquier carrera con ganas de competir.</p>
+    <a class="btn btn--primary" href="mailto:{{ site.Params.email }}?subject={{ "Quiero unirme a Sysmic Robotics" | urlquery }}">Quiero unirme</a>
+  </div>
+</section>
+{{ end }}

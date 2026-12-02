@@ -1,0 +1,36 @@
+# Contenido de /equipo/
+
+areas:
+  - nombre: "Electrónica"
+    texto: "Diseño de PCBs, control de motores brushless, potencia del kicker y comunicación por radio."
+  - nombre: "Mecánica"
+    texto: "Chasis, ruedas omnidireccionales, dribbler y mecanizado CNC de cada pieza."
+  - nombre: "Visión y control"
+    texto: "Seguimiento de robots y balón desde la cámara cenital, y control de movimiento en tiempo real."
+  - nombre: "Estrategia e IA"
+    texto: "Planificación multiagente, jugadas coordinadas y aprendizaje para decidir en milisegundos."
+
+categorias:
+  - nombre: "Small Size League (SSL)"
+    imagen: "assets/img/robot-ssl.jpg"
+    texto: "Nuestra categoría principal en RoboCup. Equipos de robots autónomos de hasta 18 cm juegan a alta velocidad, guiados por una cámara cenital y comunicación inalámbrica de baja latencia. Competimos en División B."
+  - nombre: "Very Small Size Soccer (VSSS)"
+    imagen: "assets/img/robot-radio.jpg"
+    texto: "Robots más pequeños en una cancha de 1,5 × 1,3 m. Es una gran plataforma para investigar estrategia, visión artificial y control a escala reducida. Obtuvimos el 3.er lugar en la LARC 2026."
+
+papers:
+  - titulo: "TDP Sysmic Robotics"
+    anio: 2019
+    archivo: "assets/papers/2019-tdp-sysmic-robotics.pdf"
+  - titulo: "TDP AIS"
+    anio: 2018
+    archivo: "assets/papers/2018-tdp-ais.pdf"
+  - titulo: "Batch Reinforcement Learning on a RoboCup Small Size League keepaway strategy learning problem"
+    anio: 2018
+    archivo: "assets/papers/batch-reinforcement-learning-keepaway-2018.pdf"
+  - titulo: "AIS: Artificial Intelligent Soccer"
+    anio: ""
+    archivo: "assets/papers/ais-artificial-intelligent-soccer.pdf"
+  - titulo: "TDP IRSS Deluxe"
+    anio: 2014
+    archivo: "assets/papers/2014-tdp-irss-deluxe.pdf"

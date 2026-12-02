@@ -78,5 +78,16 @@ expect index.html 'auspicia/'
 expect css/home.css 'animation-timeline'
 expect css/home.css 'prefers-reduced-motion'
 
+# Task 7: equipo y contacto
+expect equipo/index.html 'Very Small Size'
+for pdf in 2014-tdp-irss-deluxe 2018-tdp-ais 2019-tdp-sysmic-robotics ais-artificial-intelligent-soccer batch-reinforcement-learning-keepaway-2018; do
+  expect equipo/index.html "/sysmic_web/assets/papers/$pdf.pdf"
+done
+expect equipo/index.html 'id="unete"'
+expect contacto/index.html 'Av. España 1680'
+expect contacto/index.html 'Quiero auspiciar'
+expect contacto/index.html 'Quiero unirme'
+reject contacto/index.html 'sysmicrobotics.com'
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL
