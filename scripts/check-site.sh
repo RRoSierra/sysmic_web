@@ -89,5 +89,10 @@ expect contacto/index.html 'Quiero auspiciar'
 expect contacto/index.html 'Quiero unirme'
 reject contacto/index.html 'sysmicrobotics.com'
 
+# Task 8: globales — ninguna ruta interna sin subruta, ningún monto
+if grep -rlE --include='*.html' '(src|href)="/(css|js|assets|img)/' "$OUT" >/dev/null; then echo "Rutas internas sin subruta"; FAIL=1; fi
+if grep -rlE --include='*.html' '\$[0-9]|CLP' "$OUT" >/dev/null; then echo "Montos en el sitio"; FAIL=1; fi
+[ ! -e index.html ] || { echo "Quedan páginas HTML antiguas en la raíz"; FAIL=1; }
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL
