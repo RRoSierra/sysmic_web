@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  {{ partial "head.html" . }}
+  {{ block "head-extra" . }}{{ end }}
+</head>
+<body class="{{ block "body-class" . }}{{ end }}">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  {{ partial "nav.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="{{ "js/nav.js" | relURL }}" defer></script>
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

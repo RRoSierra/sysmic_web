@@ -17,5 +17,15 @@ exists assets/models/robot.urdf
 exists assets/img/logo_sysmic.png
 reject index.html 'href="/css'
 
+# Task 2: shell visual
+expect index.html 'sysmic.robotics@usm.cl'
+expect index.html 'instagram.com/sysmic.robotics'
+expect index.html 'tiktok.com/@sysmicrobotics'
+expect index.html '/sysmic_web/css/base.css'
+expect index.html 'aria-current="page"'
+expect index.html 'class="skip-link"'
+expect css/base.css '#86c3ef'
+reject css/base.css '#22d3ee'
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL

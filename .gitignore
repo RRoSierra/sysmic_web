@@ -28,3 +28,4 @@ entities.json
 
 # Superpowers workspace
 /.superpowers/
+.claude/launch.json

@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__brand">© {{ now.Year }} Sysmic Robotics — Universidad Técnica Federico Santa María</p>
+      <p class="site-footer__contacto"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    </div>
+    <ul class="site-footer__social">
+      {{ range site.Params.social }}
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+    <img class="site-footer__usm" src="{{ "assets/img/usm_horizontal.png" | relURL }}" alt="Universidad Técnica Federico Santa María" loading="lazy">
+  </div>
+</footer>

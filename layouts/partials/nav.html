@@ -1,0 +1,19 @@
+<header class="site-header" id="site-header">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="site-nav__brand" href="{{ "/" | relURL }}">
+      <img src="{{ "assets/img/logo_sysmic.png" | relURL }}" alt="Sysmic Robotics — inicio" width="44" height="44">
+    </a>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="site-nav__toggle-bar"></span>
+      <span class="site-nav__toggle-bar"></span>
+      <span class="site-nav__toggle-bar"></span>
+      <span class="visually-hidden">Abrir menú</span>
+    </button>
+    <ul class="site-nav__menu" id="nav-menu">
+      {{ $current := . }}
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+</header>
