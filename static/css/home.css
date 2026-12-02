@@ -1,0 +1,177 @@
+/* home.css — inicio: portada que se vuelve header fijo, robot girando, cifras */
+
+/* ---- Portada a pantalla completa bajo un nav transparente ---- */
+body.home {
+  padding-top: 0;
+}
+
+/* El nav arranca transparente sobre la portada y se vuelve sólido al bajar
+   (CSS scroll-driven; sin soporte, queda sólido desde el inicio). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body.home .site-header {
+      animation: header-solido linear both;
+      animation-timeline: scroll();
+      animation-range: 0 60vh;
+    }
+
+    .portada__contenido {
+      animation: portada-sale linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+@keyframes header-solido {
+  from {
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@keyframes portada-sale {
+  to {
+    opacity: 0;
+    transform: translateY(-8vh) scale(0.96);
+  }
+}
+
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 8, 0.55) 0%, rgba(5, 6, 8, 0.75) 70%, var(--bg) 100%),
+    var(--portada-img) center / cover no-repeat;
+  padding-top: var(--nav-h);
+}
+
+.portada__contenido {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.portada__logo {
+  width: min(60vw, 320px);
+  height: auto;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.6));
+}
+
+.portada h1 {
+  font-size: var(--text-display);
+  max-width: 12ch;
+  margin-top: var(--space-2);
+}
+
+.portada .lead {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+@media (min-width: 900px) {
+  .portada__contenido {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.portada__scroll {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: var(--text-xl);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: var(--text-md);
+  max-width: 55ch;
+  margin-block: var(--space-4) var(--space-6);
+}
+
+/* ---- Robot girando ---- */
+.home-robot__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .home-robot__grid {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.home-robot h2,
+.home-encabezado h2,
+.home-auspicio h2 {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-2);
+}
+
+/* En el inicio el visor no es sticky: es un recuadro */
+.home-robot__stage .robot-sticky {
+  position: relative;
+  top: 0;
+  height: min(60vh, 520px);
+}
+
+.home-robot__stage.robot--estatico .robot-sticky {
+  height: auto;
+}
+
+/* ---- Cifras ---- */
+.home-cifras {
+  border-block: 1px solid var(--border-subtle);
+}
+
+.home-cifras__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.home-cifras__lista li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.home-cifras__lista strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  line-height: 1;
+}
+
+.home-cifras__lista span {
+  color: var(--muted);
+}
+
+/* ---- Noticias y auspicio ---- */
+.home-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.home-auspicio {
+  margin-top: var(--space-8);
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+}

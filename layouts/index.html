@@ -1,8 +1,69 @@
-{{ define "main" }}
-<section class="section container">
-  <h1 class="titulo-cromo">Sysmic Robotics</h1>
-</section>
-<div class="section container">
-  {{ partial "colaboradores.html" (dict "compacto" true) }}
-</div>
+{{ define "head-extra" }}
+{{ partial "three-importmap.html" . }}
+<link rel="stylesheet" href="{{ "css/noticias.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/auspicia.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/home.css" | relURL }}">
 {{ end }}
+{{ define "body-class" }}home{{ end }}
+{{ define "main" }}
+<section class="portada" style="--portada-img: url('{{ "assets/img/titular.png" | relURL }}')">
+  <div class="portada__contenido container">
+    <img class="portada__logo" src="{{ "assets/img/logo_sysmic.png" | relURL }}" alt="Sysmic Robotics" width="360" height="360">
+    <div>
+      <p class="eyebrow">Universidad Técnica Federico Santa María</p>
+      <h1 class="titulo-cromo">Robótica autónoma desde la USM.</h1>
+      <p class="lead">Diseñamos, construimos y programamos robots que juegan fútbol de forma completamente autónoma en RoboCup Small Size League.</p>
+    </div>
+  </div>
+  <a class="portada__scroll" href="#robot" aria-label="Bajar al robot">↓</a>
+</section>
+
+<section class="home-robot section" id="robot">
+  <div class="container home-robot__grid">
+    <div>
+      <p class="eyebrow">Nuestro robot</p>
+      <h2 class="titulo-cromo">Pequeño por fuera. Ingeniería por dentro.</h2>
+      <p class="lead">18 cm de diámetro, ruedas omnidireccionales, dribbler y kicker, todo controlado en milisegundos. Desármalo pieza por pieza.</p>
+      <a class="btn btn--primary" href="{{ "robot/" | relURL }}">Explorar el robot</a>
+    </div>
+    <div class="robot-stage home-robot__stage">
+      <div class="robot-sticky">
+        {{ partial "robot-canvas.html" (dict "modo" "turntable") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section circuito-bg home-cifras">
+  <ul class="container home-cifras__lista">
+    {{ range site.Data.cifras }}
+    <li class="aparece"><strong class="titulo-cromo">{{ .valor }}</strong><span>{{ .texto }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="section container">
+  <div class="home-encabezado">
+    <div>
+      <p class="eyebrow">Noticias</p>
+      <h2 class="titulo-cromo">Lo último del equipo</h2>
+    </div>
+    <a class="btn" href="{{ "noticias/" | relURL }}">Ver todas</a>
+  </div>
+  <div class="grilla-noticias">
+    {{ range first 3 (where site.RegularPages "Section" "noticias").ByDate.Reverse }}{{ partial "tarjeta-noticia.html" . }}{{ end }}
+  </div>
+</section>
+
+<section class="section container">
+  {{ partial "colaboradores.html" (dict "compacto" true) }}
+  <div class="home-auspicio tarjeta circuito-bg">
+    <div>
+      <p class="eyebrow">Rumbo a RoboCup 2027 · Alemania</p>
+      <h2 class="titulo-cromo">Tu marca, en la élite mundial de la robótica.</h2>
+    </div>
+    <a class="btn btn--primary" href="{{ "auspicia/" | relURL }}">Auspícianos</a>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}<script type="module" src="{{ "js/robot-viewer.js" | relURL }}"></script>{{ end }}

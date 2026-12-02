@@ -69,5 +69,14 @@ expect $R 'data-etiquetas='
 exists js/robot-viewer.js
 reject js/robot-viewer.js "MODEL_PATH = 'assets"
 
+# Task 6: inicio
+expect index.html 'Robótica autónoma desde la USM'
+expect index.html 'data-mode="turntable"'
+expect index.html 'Cuartos'
+[ "$(grep -o 'class="tarjeta-noticia tarjeta"' "$OUT/index.html" | wc -l)" -eq 3 ] || { echo "Inicio no muestra 3 noticias"; FAIL=1; }
+expect index.html 'auspicia/'
+expect css/home.css 'animation-timeline'
+expect css/home.css 'prefers-reduced-motion'
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL
