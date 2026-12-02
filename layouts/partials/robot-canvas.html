@@ -5,3 +5,12 @@
   data-etiquetas="{{ site.Data.robot.etiquetas | jsonify }}"
   aria-label="Modelo 3D del robot SSL de Sysmic"></canvas>
 <img class="robot-foto" src="{{ "assets/img/robot-ssl.jpg" | relURL }}" alt="Robot SSL de Sysmic Robotics">
+<script>
+  // Si el módulo 3D no llegó a ejecutarse (CDN caído, import map no soportado), mostrar la versión estática
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (window.__robotViewer) return;
+      document.querySelectorAll('.robot-stage').forEach(function (s) { s.classList.add('robot--estatico'); });
+    }, 3000);
+  });
+</script>

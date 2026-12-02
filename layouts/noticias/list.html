@@ -9,7 +9,7 @@
   {{ with index $posts 0 }}
   <article class="destacada tarjeta">
     <a href="{{ .RelPermalink }}">
-      <img src="{{ with .Params.featured_image }}{{ . | relURL }}{{ else }}{{ "assets/img/robot-ssl.jpg" | relURL }}{{ end }}" alt="">
+      <img src="{{ partial "portada-url.html" . }}" alt="">
       <div class="destacada__texto">
         <p class="tarjeta-noticia__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
         <h2>{{ .Title }}</h2>

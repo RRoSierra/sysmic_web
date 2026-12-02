@@ -1,0 +1,3 @@
+{{- /* URL de la imagen de portada de una noticia; acepta rutas con o sin "/" inicial. */ -}}
+{{- $src := .Params.featured_image | default "assets/img/robot-ssl.jpg" -}}
+{{- return (strings.TrimPrefix "/" $src | relURL) -}}

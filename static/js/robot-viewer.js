@@ -53,6 +53,9 @@ const EXPLODE_GROUPS = {
   }
 };
 
+// Señal para el respaldo inline de robot-canvas.html: los imports cargaron
+window.__robotViewer = true;
+
 const MAX_PIXEL_RATIO = 2;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ACCENT = 0x86c3ef;

@@ -42,6 +42,8 @@ expect noticias/index.html 'class="tarjeta-noticia'
 OUT2=$(mktemp -d)
 hugo --quiet --buildDrafts --baseURL "https://example.org/sysmic_web/" -d "$OUT2" || FAIL=1
 grep -q 'katex.min.css' "$OUT2/noticias/prueba-math/index.html" 2>/dev/null || { echo "FALTA KaTeX en post con math: true"; FAIL=1; }
+# featured_image con "/" inicial también debe respetar la subruta
+grep -q 'src="/sysmic_web/img/noticias/vssl.jpg"' "$OUT2/noticias/prueba-math/index.html" 2>/dev/null || { echo "featured_image con / inicial rompe la subruta"; FAIL=1; }
 rm -rf "$OUT2"
 
 # Task 4: auspicio
@@ -93,6 +95,11 @@ reject contacto/index.html 'sysmicrobotics.com'
 if grep -rlE --include='*.html' '(src|href)="/(css|js|assets|img)/' "$OUT" >/dev/null; then echo "Rutas internas sin subruta"; FAIL=1; fi
 if grep -rlE --include='*.html' '\$[0-9]|CLP' "$OUT" >/dev/null; then echo "Montos en el sitio"; FAIL=1; fi
 [ ! -e index.html ] || { echo "Quedan páginas HTML antiguas en la raíz"; FAIL=1; }
+
+# Revisión final
+if grep -rl --include='*.html' 'href="/"' "$OUT" >/dev/null; then echo "Enlace al inicio sin subruta (href=\"/\")"; FAIL=1; fi
+expect css/robot.css 'html:not(.js)'
+expect robot/index.html '__robotViewer'
 
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL

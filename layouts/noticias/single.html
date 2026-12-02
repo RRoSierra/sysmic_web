@@ -2,7 +2,7 @@
 {{ define "main" }}
 <article class="noticia">
   <header class="noticia__portada">
-    <img src="{{ with .Params.featured_image }}{{ . | relURL }}{{ else }}{{ "assets/img/robot-ssl.jpg" | relURL }}{{ end }}" alt="">
+    <img src="{{ partial "portada-url.html" . }}" alt="">
   </header>
   <div class="container noticia__columna">
     <p class="tarjeta-noticia__meta">
