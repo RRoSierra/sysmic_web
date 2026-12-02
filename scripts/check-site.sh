@@ -58,5 +58,16 @@ reject $A '\$[0-9]'
 reject $A 'dossier-sysmic.pdf'
 expect index.html 'Instituciones colaboradoras'
 
+# Task 5: robot
+R=robot/index.html
+expect $R 'data-urdf="/sysmic_web/assets/models/robot.urdf"'
+expect $R 'data-models="/sysmic_web/assets/models/"'
+expect $R 'omnidireccionales'
+reject $R 'mecanum'
+expect $R 'robot-ssl.jpg'
+expect $R 'data-etiquetas='
+exists js/robot-viewer.js
+reject js/robot-viewer.js "MODEL_PATH = 'assets"
+
 [ $FAIL -eq 0 ] && echo "OK: todas las comprobaciones pasan"
 exit $FAIL

@@ -1,0 +1,41 @@
+{{ define "head-extra" }}{{ partial "three-importmap.html" . }}{{ end }}
+{{ define "body-class" }}pagina-robot{{ end }}
+{{ define "main" }}
+{{ $r := site.Data.robot }}
+<section class="robot-intro container">
+  <p class="eyebrow">Small Size League</p>
+  <h1 class="titulo-cromo">{{ $r.intro.titulo }}</h1>
+  <p class="lead">{{ $r.intro.texto }}</p>
+</section>
+
+<div class="robot-stage" aria-label="Robot SSL desarmándose al hacer scroll">
+  <div class="robot-sticky">
+    {{ partial "robot-canvas.html" (dict "modo" "explode") }}
+    <div class="robot-etiqueta" role="status" hidden></div>
+    <div class="robot-progreso" aria-hidden="true"><span class="robot-progreso__barra"></span></div>
+  </div>
+  <ol class="robot-pasos">
+    {{ range $r.pasos }}
+    <li class="robot-paso" id="{{ .id }}">
+      <div class="robot-paso__tarjeta tarjeta">
+        <h2>{{ .titulo }}</h2>
+        <p>{{ .texto }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</div>
+
+<section class="section container robot-cierre">
+  <h2 class="titulo-cromo">¿Te imaginas diseñando la próxima versión?</h2>
+  <p class="lead">Buscamos estudiantes de electrónica, mecánica, informática y más.</p>
+  <div class="robot-cierre__ctas">
+    <a class="btn btn--primary" href="{{ "equipo/" | relURL }}#unete">Únete al equipo</a>
+    <a class="btn" href="{{ "auspicia/" | relURL }}">Auspícianos</a>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script type="module" src="{{ "js/robot-viewer.js" | relURL }}"></script>
+{{ end }}

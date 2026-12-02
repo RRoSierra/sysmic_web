@@ -1,0 +1,194 @@
+/* robot.css — visor 3D del robot: explode por scroll (/robot/) y giro en el inicio */
+
+.robot-intro {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.robot-intro h1 {
+  font-size: var(--text-display);
+  max-width: 14ch;
+  margin-top: var(--space-3);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: var(--text-md);
+  max-width: 60ch;
+  margin-top: var(--space-4);
+}
+
+/* ---- Stage: el canvas queda fijo y las tarjetas pasan por encima ---- */
+.robot-stage {
+  position: relative;
+}
+
+.robot-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  /* viñeta de estudio */
+  background: radial-gradient(ellipse at 50% 45%, #182028 0%, var(--bg) 70%);
+}
+
+.robot-sticky canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Las tarjetas suben sobre el canvas sticky */
+.robot-pasos {
+  list-style: none;
+  padding: 0 var(--space-4);
+  margin: calc(-100vh + var(--nav-h)) 0 0;
+  position: relative;
+  pointer-events: none;
+}
+
+.robot-paso {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.robot-paso:first-child {
+  /* deja ver el robot armado antes de la primera tarjeta */
+  margin-top: 70vh;
+}
+
+.robot-paso__tarjeta {
+  max-width: 380px;
+  padding: var(--space-6);
+  background: rgba(14, 17, 22, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.robot-paso__tarjeta h2 {
+  color: var(--accent);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+
+.robot-paso__tarjeta p {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .robot-paso {
+    align-items: flex-end;
+    padding-bottom: var(--space-7);
+  }
+
+  .robot-paso__tarjeta {
+    max-width: 100%;
+  }
+}
+
+/* Etiqueta de pieza (hover / toque) */
+.robot-etiqueta {
+  position: absolute;
+  transform: translate(14px, -130%);
+  padding: var(--space-1) var(--space-3);
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Barra de progreso del recorrido */
+.robot-progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--border-subtle);
+}
+
+.robot-progreso__barra {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Cargando */
+.robot-sticky::after {
+  content: 'Cargando modelo 3D…';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.robot-stage.loaded .robot-sticky::after,
+.robot-stage.robot--estatico .robot-sticky::after {
+  opacity: 0;
+}
+
+/* La foto solo se ve en modo estático */
+.robot-foto {
+  display: none;
+}
+
+/* ---- Modo estático: sin WebGL, sin modelo o movimiento reducido ---- */
+.robot--estatico .robot-sticky {
+  position: static;
+  height: auto;
+  background: none;
+}
+
+.robot--estatico canvas,
+.robot--estatico .robot-progreso {
+  display: none;
+}
+
+.robot--estatico .robot-foto {
+  display: block;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.robot--estatico .robot-pasos {
+  margin-top: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.robot--estatico .robot-paso,
+.robot--estatico .robot-paso:first-child {
+  min-height: 0;
+  margin-top: 0;
+}
+
+.robot-cierre {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+
+.robot-cierre__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

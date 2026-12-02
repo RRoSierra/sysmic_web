@@ -1,0 +1,7 @@
+{{- /* Canvas del visor 3D. Recibe dict "modo" ("explode"|"turntable"). */ -}}
+<canvas data-robot-viewer data-mode="{{ .modo }}"
+  data-urdf="{{ "assets/models/robot.urdf" | relURL }}"
+  data-models="{{ "assets/models/" | relURL }}"
+  data-etiquetas="{{ site.Data.robot.etiquetas | jsonify }}"
+  aria-label="Modelo 3D del robot SSL de Sysmic"></canvas>
+<img class="robot-foto" src="{{ "assets/img/robot-ssl.jpg" | relURL }}" alt="Robot SSL de Sysmic Robotics">

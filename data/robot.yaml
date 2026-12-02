@@ -1,0 +1,36 @@
+# Textos de la página /robot/. El equipo puede corregirlos sin tocar JS.
+
+intro:
+  titulo: "Conoce nuestro robot SSL"
+  texto: "Robots autónomos de hasta 18 cm de diámetro que juegan fútbol en canchas de 9 × 6 m (División B). Una cámara cenital ve el partido, nuestro software decide y cada robot ejecuta a alta velocidad. Haz scroll para desarmarlo."
+
+# Un paso por tarjeta mientras el robot se desarma.
+pasos:
+  - id: chasis
+    titulo: "Chasis"
+    texto: "Estructura central que integra toda la electrónica, la batería y los mecanismos de juego. Diseñado para ser ligero pero rígido, con espacio optimizado para componentes internos."
+  - id: ruedas
+    titulo: "Ruedas omnidireccionales"
+    texto: "Cuatro ruedas omnidireccionales permiten moverse en cualquier dirección sin girar el robot. Sus rodillos perimetrales dejan que cada rueda deslice de lado mientras las otras empujan."
+  - id: dribbler
+    titulo: "Dribbler"
+    texto: "Rodillo activo que mantiene el balón controlado frente al robot. Motor de corriente continua con velocidad ajustable para conducir, girar y recibir pases."
+  - id: kicker
+    titulo: "Kicker / Solenoide"
+    texto: "Disparador electromagnético que expulsa el balón a alta velocidad. Solenoide con resorte de retorno, capaz de tiros de precisión y pases potentes."
+  - id: electronica
+    titulo: "Electrónica"
+    texto: "PCB propia con microcontrolador, drivers de motor, receptor de radio y sensores. Una batería LiPo alimenta todo el sistema durante el partido."
+  - id: vision
+    titulo: "Patrón de visión"
+    texto: "Cada robot lleva un patrón de colores único que la cámara cenital identifica para calcular su posición y orientación en tiempo real."
+
+# Nombre que aparece al pasar el cursor sobre cada grupo de piezas (claves = grupos del visor).
+etiquetas:
+  chasis: "Chasis"
+  carroceria: "Carrocería"
+  electronica: "Electrónica"
+  bateria: "Batería LiPo"
+  dribbler: "Dribbler"
+  kicker: "Kicker"
+  ruedas: "Rueda omnidireccional"
