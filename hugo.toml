@@ -1,0 +1,46 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'es-cl'
+defaultContentLanguage = 'es'
+title = 'Sysmic Robotics'
+
+[params]
+description = 'Iniciativa estudiantil de la USM que investiga y desarrolla robots autónomos para competir en RoboCup Small Size League.'
+email = 'sysmic.robotics@usm.cl'
+
+[[params.social]]
+name = 'Instagram'
+url = 'https://www.instagram.com/sysmic.robotics'
+[[params.social]]
+name = 'LinkedIn'
+url = 'https://www.linkedin.com/company/sysmic-robotics'
+[[params.social]]
+name = 'YouTube'
+url = 'https://www.youtube.com/@sysmic.robotics'
+[[params.social]]
+name = 'TikTok'
+url = 'https://www.tiktok.com/@sysmicrobotics'
+
+[[menus.main]]
+name = 'Inicio'
+pageRef = '/'
+weight = 1
+[[menus.main]]
+name = 'Robot'
+pageRef = '/robot'
+weight = 2
+[[menus.main]]
+name = 'Noticias'
+pageRef = '/noticias'
+weight = 3
+[[menus.main]]
+name = 'Auspícianos'
+pageRef = '/auspicia'
+weight = 4
+[[menus.main]]
+name = 'Equipo'
+pageRef = '/equipo'
+weight = 5
+[[menus.main]]
+name = 'Contacto'
+pageRef = '/contacto'
+weight = 6

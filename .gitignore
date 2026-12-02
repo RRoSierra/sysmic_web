@@ -4,7 +4,7 @@
 # Original source folders already duplicated into assets/
 # (img/ -> assets/img, docs/ -> assets/papers, ssl_urdf/ -> assets/models)
 /img/
-/docs/
+/docs/*.pdf
 /ssl_urdf/
 
 # OS / editor junk
@@ -20,3 +20,11 @@ __pycache__/
 # MemPalace per-project files (issue #185)
 mempalace.yaml
 entities.json
+
+# Hugo
+/public/
+/resources/
+.hugo_build.lock
+
+# Superpowers workspace
+/.superpowers/
